@@ -1,0 +1,43 @@
+{
+  "name": "motionmart-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Motionmart: lets Claude, Cursor and other AI tools search animated UI packs (React components, 3D landing pages, website templates, app UI kits) and install the free ones",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "react",
+    "vue",
+    "nextjs",
+    "tailwind",
+    "shadcn",
+    "ui-kit",
+    "components",
+    "landing-page",
+    "website-template",
+    "app-ui-kit",
+    "animation"
+  ],
+  "homepage": "https://motionmart.store",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HubbaishRana/motionmart-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HubbaishRana/motionmart-mcp/issues"
+  },
+  "license": "MIT",
+  "author": "Motionmart (https://motionmart.store)",
+  "type": "module",
+  "bin": {
+    "motionmart-mcp": "bin/motionmart-mcp.mjs"
+  },
+  "files": [
+    "bin/motionmart-mcp.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
