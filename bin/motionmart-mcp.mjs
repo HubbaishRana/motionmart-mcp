@@ -237,6 +237,7 @@ async function handle(msg) {
 }
 
 let buf = '';
+const pending = new Set();
 process.stdin.setEncoding('utf8');
 process.stdin.on('data', (chunk) => {
   buf += chunk;
@@ -252,7 +253,12 @@ process.stdin.on('data', (chunk) => {
       send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } });
       continue;
     }
-    for (const m of Array.isArray(msg) ? msg : [msg]) handle(m);
+    for (const m of Array.isArray(msg) ? msg : [msg]) {
+      const p = handle(m);
+      pending.add(p);
+      p.finally(() => pending.delete(p));
+    }
   }
 });
-process.stdin.on('end', () => process.exit(0));
+// Answer what is still pending, then leave.
+process.stdin.on('end', () => Promise.allSettled([...pending]).then(() => process.exit(0)));
